@@ -10,6 +10,9 @@ def generate_private_key(curve=None):
     if curve is None:
         curve = DEFAULT_CURVE
 
+    if not isinstance(curve, ec.EllipticCurve):
+        curve = curve()
+
     return ec.generate_private_key(curve, backend=default_backend())
 
 
